@@ -29,13 +29,14 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(timingInterCeptor).order(1);
         registry.addInterceptor(authenticationInterceptor)
                 .addPathPatterns("/interceptor/**")
                 .excludePathPatterns("/api/auth/login", "/api/public/**")
-                .order(1);
-        registry.addInterceptor(authorizationInterceptor).order(2);
-        registry.addInterceptor(loggingInterceptor).order(3);
-        registry.addInterceptor(timingInterCeptor).order(4);
+                .order(2);
+        registry.addInterceptor(authorizationInterceptor).order(3);
+        registry.addInterceptor(loggingInterceptor).order(4);
+
 
 //        /api/ => exact
 //        /api/* => one thing after api/
